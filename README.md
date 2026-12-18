@@ -8,21 +8,21 @@ For details on the proposed framework, model architecture, training procedure, a
 
 ## ⚠️ Note on Updated Results
 
-**The results in this repository differ from those reported in the arXiv preprint and in earlier versions of this repository.** The current version reflects the following changes:
+**The results in this repository follow [arXiv v2](https://arxiv.org/abs/2604.26738v2) (Dec. 17, 2026) and differ from those reported in [arXiv v1](https://arxiv.org/abs/2604.26738v1) (Apr. 29, 2026) and in earlier versions of this repository.** arXiv v2 reflects the following changes relative to v1:
 
 - **Shared encoder**: MulViT-TF and MulViT-TWDNN use a single ViT encoder shared across cameras, instead of camera-specific encoders.
 - **Single model across scenes and cameras**: every model is trained once on the pooled data of both scenes (and, for the single-view baselines, on the images of both cameras), without any scene-specific component.
 - **Validation-guarded time-division split**: for each recording, the samples are divided into consecutive 10 s segments. Within each segment, the first 8 s form the training set, and the remaining 2 s are split into a 1 s test block flanked by two 0.5 s validation blocks (8:1:1). Every test frame is thus separated from the nearest training frame by at least 0.5 s of validation data, while all three sets span the entire user trajectory.
 - **Additional baselines**: fusion models built on the ResNet-18 encoder of prior work (ResNet18-TF) and on DeiT-Tiny (DeiT-Tiny-TF).
 
-| Metric (vs. best single-view baseline) | arXiv preprint | This version |
+| Metric (vs. best single-view baseline) | arXiv v1 | arXiv v2 (this repository) |
 |---|---|---|
 | Scene 1 — RMSE reduction | 26.3% | **21.6%** |
 | Scene 1 — ±3 dB accuracy gain | +13.8 pp (70.7% → 84.5%) | **+10.7 pp** (64.6% → 75.3%) |
 | Scene 2 — RMSE reduction | 16.6% | **14.3%** |
 | Scene 2 — ±3 dB accuracy gain | +7.5 pp (70.9% → 78.4%) | **+7.9 pp** (64.7% → 72.6%) |
 
-All numbers reported below follow the current protocol.
+All numbers reported below follow the protocol of arXiv v2.
 
 ---
 
