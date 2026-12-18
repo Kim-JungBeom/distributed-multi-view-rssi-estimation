@@ -97,7 +97,7 @@ In both phases, the model is trained by minimizing the **MSE loss**. Each model 
 
 ### Input Specification
 
-- **Image resolution**: `320 × 240` (preserves the full FoV); `224 × 224` for ResNet18-TF and DeiT-Tiny-TF
+- **Image resolution**: `320 × 240` (preserves the full FoV)
 - **Patch size**: `16 × 16` → **300 patch tokens** per `320 × 240` image
 - **RSSI labels**: z-score standardization computed from the training set pooled over both scenes
 
@@ -121,7 +121,7 @@ In both phases, the model is trained by minimizing the **MSE loss**. Each model 
 
 1. Set `PRETRAINED_PATH` and `SAVE_DIR` in the Hyperparameters cell
 2. Prepare your dataloader (`train_loader`, `val_loader`) returning `(image, rssi)` pairs for single-view models or `(image1, image2, rssi)` for multi-view models
-   - Images must be resized to `320 × 240` (`224 × 224` for ResNet18-TF and DeiT-Tiny-TF)
+   - Images must be resized to `320 × 240`
    - RSSI labels should be z-score normalized using statistics from the training set
    - For single-view models, the images of both cameras are used as independent samples
 3. Run the notebook (Phase 1 → Phase 2 fine-tuning)
