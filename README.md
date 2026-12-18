@@ -27,12 +27,12 @@ Replacing the token-wise fusion blocks with the fusion Transformer reduces the R
 | Single-View | SinViT-D (Cam2) | 1.26 | 1.46 | 3.892 | 3.050 | 0.419 | 59.3 | 3.696 | 2.865 | 0.392 | 61.8 |
 | Single-View | SinViT-W (Cam1) | 2.10 | 2.90 | 3.439 | 2.712 | 0.547 | 64.6 | 3.658 | 2.758 | 0.404 | 64.7 |
 | Single-View | SinViT-W (Cam2) | 2.10 | 2.90 | 3.687 | 2.831 | 0.479 | 63.2 | 3.420 | 2.652 | 0.479 | 63.9 |
-| Multi-View (Backbone) | ResNet18-TF† | 7.41 | 11.93 | 2.862 | 2.224 | 0.686 | 70.7 | **2.811** | **2.071** | **0.648** | **77.9** |
+| Multi-View (Backbone) | ResNet18-TF | 7.41 | 11.93 | 2.862 | 2.224 | 0.686 | 70.7 | **2.811** | **2.071** | **0.648** | **77.9** |
 | Multi-View (Backbone) | DeiT-Tiny-TF | 5.72 | 6.17 | **2.300** | **1.793** | **0.797** | **80.7** | 2.938 | 2.255 | 0.616 | 73.6 |
 | Multi-View | **MulViT-TF** | 1.76 | 0.95 | **2.695** | **2.079** | **0.722** | **75.3** | **2.931** | **2.221** | **0.617** | **72.6** |
 | Multi-View | MulViT-TWDNN | 1.66 | 1.10 | 3.034 | 2.297 | 0.647 | 70.4 | 3.174 | 2.386 | 0.551 | 68.6 |
 
-Bold denotes the best result within each multi-view group. † Camera encoder adopted from Zhang *et al.*, "Vision aided channel prediction for vehicular communications: A case study of received power prediction using RGB images," *IEEE Trans. Veh. Technol.*, 2025.
+Bold denotes the best result within each multi-view group.
 
 MulViT-TF requires 3.2× and 4.2× fewer FLOPs and 6.5× and 12.6× fewer parameters than DeiT-Tiny-TF and ResNet18-TF, respectively; it outperforms ResNet18-TF in Scene 1 and remains within 0.12 dB of both models in Scene 2.
 
