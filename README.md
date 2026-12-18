@@ -65,14 +65,14 @@ For hardware setup and synchronized data collection, see [esp32-csi-raspi-cam-sy
 
 ## Models
 
-| Model | Encoder (shared across cameras) | Fusion | Input | FLOPs (G) | Params (M) | Pre-trained Weights |
-|---|---|---|---|---|---|---|
-| SinViT-D | ViT, D=96, L=12, H=3 | — (single CLS token) | 320 × 240 | 1.26 | 1.46 | `sinvit_d_places365_320x240_best.pth` |
-| SinViT-W | ViT, D=192, L=6, H=3 | — (single CLS token) | 320 × 240 | 2.10 | 2.90 | `sinvit_w_places365_320x240_best.pth` |
-| **MulViT-TF** | ViT, D=96, L=6, H=3 | 2 fusion Transformer blocks (D=96, H=3, MLP ratio 2) | 320 × 240 | 1.76 | 0.95 | `mulvit_backbone_places365_320x240_best.pth` |
-| MulViT-TWDNN | ViT, D=96, L=6, H=3 | 4 token-wise residual blocks (no cross-view interaction) | 320 × 240 | 1.66 | 1.10 | `mulvit_backbone_places365_320x240_best.pth` |
-| ResNet18-TF | ResNet-18 | 2 fusion Transformer blocks (D=192, H=3, MLP ratio 2) | 224 × 224 | 7.41 | 11.93 | ImageNet-1k (torchvision) |
-| DeiT-Tiny-TF | DeiT-Tiny | 2 fusion Transformer blocks (D=192, H=3, MLP ratio 2) | 224 × 224 | 5.72 | 6.17 | ImageNet-1k (timm) |
+| Model | Encoder (shared across cameras) | Fusion | FLOPs (G) | Params (M) | Pre-trained Weights |
+|---|---|---|---|---|---|
+| SinViT-D | ViT, D=96, L=12, H=3 | — (single CLS token) | 1.26 | 1.46 | `sinvit_d_places365_320x240_best.pth` |
+| SinViT-W | ViT, D=192, L=6, H=3 | — (single CLS token) | 2.10 | 2.90 | `sinvit_w_places365_320x240_best.pth` |
+| **MulViT-TF** | ViT, D=96, L=6, H=3 | 2 fusion Transformer blocks (D=96, H=3, MLP ratio 2) | 1.76 | 0.95 | `mulvit_backbone_places365_320x240_best.pth` |
+| MulViT-TWDNN | ViT, D=96, L=6, H=3 | 4 token-wise residual blocks (no cross-view interaction) | 1.66 | 1.10 | `mulvit_backbone_places365_320x240_best.pth` |
+| ResNet18-TF | ResNet-18 | 2 fusion Transformer blocks (D=192, H=3, MLP ratio 2) | 7.41 | 11.93 | ImageNet-1k (torchvision) |
+| DeiT-Tiny-TF | DeiT-Tiny | 2 fusion Transformer blocks (D=192, H=3, MLP ratio 2) | 5.72 | 6.17 | ImageNet-1k (timm) |
 
 The MLP head, shared across all models, consists of a single hidden layer of 128 units with GELU activation.
 
